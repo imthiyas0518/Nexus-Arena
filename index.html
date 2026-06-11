@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS ARENA | Esports & Gaming Lounge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cyber-grid"></div>
+
+    <!-- Responsive Navbar -->
+    <header>
+        <div class="logo">NEXUS<span>//ARENA</span></div>
+        <nav class="nav-links" id="navLinks">
+            <a href="#hero" onclick="toggleMenu()">Home</a>
+            <a href="#about" onclick="toggleMenu()">About Us</a>
+            <a href="#stations" onclick="toggleMenu()">Stations</a>
+            <a href="#tournaments" onclick="toggleMenu()">Tournaments</a>
+            <a href="#contact" onclick="toggleMenu()">Contact</a>
+        </nav>
+        <div class="menu-toggle" id="mobileMenu" onclick="toggleMenu()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <span class="status-indicator">● ARENA STATUS: OPEN TOURNAMENT REGISTERING</span>
+        <h1>SQUAD UP. <br><span class="neon-text">GAME ON.</span></h1>
+        <p>Experience ultra-low latency, premium mechanical gear, and 360Hz pro displays. Your ultimate battle station is waiting.</p>
+        <button class="cta-btn" onclick="openModal()">Book Your Slot</button>
+    </section>
+
+    <div class="container">
+
+        <!-- Section: About Us -->
+        <section id="about" class="about-section">
+            <h2>About The Arena</h2>
+            <div class="about-content">
+                <p>Founded in 2026, Nexus Arena is the ultimate sanctuary for casual gamers and esports athletes alike. Powered by lightning-fast 1 Gbps fiber optics, custom liquid-cooled PC rigs, and pro-grade peripherals, we deliver a zero-compromise gaming experience. Whether you're chasing rank grinds with your squad or competing in our weekly tournaments, we provide the ultimate battleground.</p>
+            </div>
+        </section>
+
+        <!-- Section: The Rigs / Stations -->
+        <section id="stations" class="section-padding">
+            <h2>The Battle Stations</h2>
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-tag">POPULAR</div>
+                    <h3>VIP Battle Zone</h3>
+                    <p class="specs">RTX 4080 Super • Ryzen 7 • 360Hz Asus ROG Monitor • Secretlab Chairs</p>
+                    <div class="price">₹150<span>/hr</span></div>
+                    <button class="card-btn" onclick="openModal()">Reserve</button>
+                </div>
+                <div class="card premium">
+                    <div class="card-tag extreme">PRO ONLY</div>
+                    <h3>Streaming & Esports Pod</h3>
+                    <p class="specs">RTX 4090 • Ryzen 9 • Dual Stream Setup • Shure SM7B Mic • Logi Pro X Gear</p>
+                    <div class="price">₹250<span>/hr</span></div>
+                    <button class="card-btn dynamic-btn" onclick="openModal()">Reserve</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Tournaments -->
+        <section id="tournaments" class="tournament-section">
+            <h2>Live Tournament Hub</h2>
+            <div class="tournament-card">
+                <div class="t-header">
+                    <span class="t-live">● LIVE NOW</span>
+                    <h3>Valorant Local Showdown 2026</h3>
+                </div>
+                <div class="t-details">
+                    <p><strong>Prize Pool:</strong> ₹50,000</p>
+                    <p><strong>Current Stage:</strong> Quarter-Finals</p>
+                </div>
+                <div class="bracket-preview">
+                    <div class="team-slot胜">Team Nexus (13)</div>
+                    <div class="team-slot">Team Vipers (7)</div>
+                </div>
+                <button class="card-btn" style="margin-top: 1.5rem;" onclick="alert('Registration opening for next week\'s tournament soon!')">Register for Next Event</button>
+            </div>
+        </section>
+
+        <!-- Section: Contact & Map -->
+        <section id="contact" class="contact-section">
+            <h2>Find Us / Reach Out</h2>
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message simulation sent! In a full build, this hooks to your backend.');">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Gamer Tag or Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@domain.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="Ask us about group booking or specs..." required></textarea>
+                    </div>
+                    <button type="submit" class="cta-btn" style="width: 100%; border: none;">Send Transmission</button>
+                </form>
+
+                <!-- Mock Map -->
+                <div class="map-container">
+                    <div class="mock-map">
+                        <div class="map-ping"></div>
+                        <p><strong>NEXUS ARENA HQ</strong><br>123 Cyberpunk Boulevard, Tech Hub Sector<br>Chennai, TN</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Booking Modal (Popup) -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3>Secure Your Battle Station</h3>
+            <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 1.5rem;">Select your parameters to book a trial slot.</p>
+            <form onsubmit="event.preventDefault(); alert('Slot Reserved! This is a demo confirmation.'); closeModal();">
+                <div class="form-group">
+                    <label>Choose Station</label>
+                    <select>
+                        <option>VIP Battle Zone (₹150/hr)</option>
+                        <option>Streaming & Esports Pod (₹250/hr)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Duration</label>
+                    <select>
+                        <option>2 Hours</option>
+                        <option>5 Hours (10% Off)</option>
+                        <option>Night Grind (11 PM - 6 AM)</option>
+                    </select>
+                </div>
+                <button type="submit" class="cta-btn" style="width: 100%; border: none; margin-top: 1rem;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Expanded Premium Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Brand Column -->
+            <div class="footer-brand">
+                <div class="logo">NEXUS<span>//ARENA</span></div>
+                <p class="brand-desc">The ultimate high-performance sanctuary for casual gamers and esports athletes alike. Gear up, squad up, and dominate the leaderboard.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Discord">🎮</a>
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="YouTube">📺</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#stations">Battle Stations</a></li>
+                    <li><a href="#tournaments">Tournaments</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal/Support Column -->
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="alert('Demo Link: Rules & Code of Conduct')">Arena Rules</a></li>
+                    <li><a href="#" onclick="alert('Demo Link: Privacy Policy')">Privacy Policy</a></li>
+                    <li><a href="#" onclick="alert('Demo Link: Terms of Service')">Terms of Service</a></li>
+                    <li><a href="#" onclick="alert('Demo Link: Contact Support')">Help Desk</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Column -->
+            <div class="footer-newsletter">
+                <h4>Join the Intel Stream</h4>
+                <p>Subscribe to get notified about weekend tournament drops and midnight flash sale discounts.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Transmission secured! Welcome to the loop.');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nexus Arena. All rights reserved.</p>
+            <p class="credits">Architecture crafted by <span class="designer-name">Friday</span></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Navigation and Popups -->
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if(window.innerWidth <= 768) {
+                navLinks.classList.toggle('active');
+                mobileMenu.classList.toggle('is-active');
+            }
+        }
+
+        function openModal() {
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
